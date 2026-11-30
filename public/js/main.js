@@ -11,11 +11,14 @@ const winnerNameEl = document.getElementById("winner-name");
 const closeModalBtn = document.getElementById("close-modal");
 //
 
-/* Nimede list */
-let names = []
+/* Laeb varem salvestatud nimed localStorage-st */
+let names = JSON.parse(localStorage.getItem("rouletteNames") || "[]");
 
 /* Renderib kõik nimed visuaalselt listis */
 function render() {
+    // Salvestab nimed localStorage-sse
+    localStorage.setItem("rouletteNames", JSON.stringify(names));
+    
     list.innerHTML = ""; // tühjenda vana list
     names.forEach((name, i) => {
         // loo üks rida: järjekorranumber, nimi, eemaldamisnupp
